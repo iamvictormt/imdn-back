@@ -1,5 +1,5 @@
 {
-  "name": "encontros-com-proposito-backend",
+  "name": "imdn-backend",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -56,6 +56,7 @@
     "@types/node": "^22.10.7",
     "@types/passport-jwt": "^4.0.1",
     "@types/supertest": "^6.0.2",
+    "cpx": "^1.5.0",
     "eslint": "^9.18.0",
     "eslint-config-prettier": "^10.0.1",
     "eslint-plugin-prettier": "^5.2.2",
