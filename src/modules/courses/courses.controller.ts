@@ -30,7 +30,7 @@ export class CoursesController {
   @UseGuards(AuthGuard('jwt'))
   @Role('ADMIN')
   @Patch(':id')
-  async update(@Param('id') id: number, @Body() dto: UpdateCourseDto) {
+  async update(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateCourseDto) {
     return this.coursesService.updateCourse(id, dto);
   }
 
