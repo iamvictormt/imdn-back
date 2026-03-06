@@ -1,4 +1,8 @@
-import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../../../prisma/prisma.service';
 import * as bcrypt from 'bcrypt';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -7,14 +11,24 @@ import { UpdateUserDto } from './dto/update-user.dto';
 export class UsersService {
   constructor(private prisma: PrismaService) {}
 
-  async create(name: string, email: string, password: string, isAdmin: boolean = false) {
+  async create(
+    name: string,
+    email: string,
+    password: string,
+    isAdmin: boolean = false,
+  ) {
     const existingUser = await this.findByEmail(email);
     if (existingUser) throw new ConflictException('E-mail já cadastrado');
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     return this.prisma.user.create({
-      data: { name, email, password: hashedPassword, role: isAdmin ? 'ADMIN' : 'STUDENT' },
+      data: {
+        name,
+        email,
+        password: hashedPassword,
+        role: isAdmin ? 'ADMIN' : 'STUDENT',
+      },
     });
   }
 
@@ -101,7 +115,8 @@ export class UsersService {
   async getAllUsers(
     page: number,
     limit: number,
-    search?: string
+    search?: string,
+    courseId?: number,
   ) {
     const skip = (page - 1) * limit;
 
@@ -109,7 +124,6 @@ export class UsersService {
       role: 'STUDENT',
     };
 
-    // Se houver busca, procura em name OU email
     if (search && search.trim() !== '') {
       whereClause.OR = [
         {
@@ -125,6 +139,11 @@ export class UsersService {
           },
         },
       ];
+    }
+
+    // Filtra por curso se courseId fornecido
+    if (courseId) {
+      whereClause.purchases = { some: { courseId, status: 'PAID' } };
     }
 
     const [users, total] = await Promise.all([
@@ -182,5 +201,4 @@ export class UsersService {
       where: { id: adminId },
     });
   }
-
 }

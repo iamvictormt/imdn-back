@@ -28,16 +28,13 @@ export class UsersController {
     @Query('page') page: string,
     @Query('limit') limit: string,
     @Query('search') search: string,
-
+    @Query('courseId') courseId: string,
   ) {
     const pageNumber = parseInt(page) || 1;
     const pageSize = parseInt(limit) || 20;
+    const parsedCourseId = courseId ? parseInt(courseId) : undefined;
 
-    return this.usersService.getAllUsers(
-      pageNumber,
-      pageSize,
-      search
-    );
+    return this.usersService.getAllUsers(pageNumber, pageSize, search, parsedCourseId);
   }
 
   @UseGuards(AuthGuard('jwt'))
