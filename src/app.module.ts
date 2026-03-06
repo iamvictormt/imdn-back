@@ -10,17 +10,23 @@ import { CommentModule } from './modules/comments/comments.module';
 import { PurchasesModule } from './modules/purchases/purchases.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { SettingsModule } from './modules/settings/settings.module';
 
 @Module({
-  imports: [PrismaModule,
+  imports: [
+    PrismaModule,
     UsersModule,
     AuthModule,
     CoursesModule,
     DashboardModule,
     CertificatesModule,
     CommentModule,
-    PurchasesModule, PrismaModule, ConfigModule.forRoot({ isGlobal: true })],
+    SettingsModule,
+    PurchasesModule,
+    PrismaModule,
+    ConfigModule.forRoot({ isGlobal: true }),
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule { }
+export class AppModule {}
